@@ -1,9 +1,15 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "iqbolshoh/laravel-samsu-ai-lab",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Bilingual website and Filament admin panel for the Artificial Intelligence Laboratory of Samarkand State University.",
+    "keywords": [
+        "laravel",
+        "filament",
+        "university",
+        "ai-laboratory",
+        "samsu"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.2",

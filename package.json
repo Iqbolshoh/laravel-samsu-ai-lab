@@ -1,5 +1,6 @@
 {
     "$schema": "https://json.schemastore.org/package.json",
+    "name": "laravel-samsu-ai-lab",
     "private": true,
     "type": "module",
     "scripts": {
