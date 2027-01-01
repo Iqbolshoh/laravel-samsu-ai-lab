@@ -10,8 +10,8 @@ class ProjectCategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['name_uz' => 'Mashina o‘rganish', 'name_en' => 'Machine Learning'],
-            ['name_uz' => 'Kompyuter ko‘rish', 'name_en' => 'Computer Vision'],
+            ['name_uz' => 'Maşina örganiş', 'name_en' => 'Machine Learning'],
+            ['name_uz' => 'Kompyuter köriş', 'name_en' => 'Computer Vision'],
             ['name_uz' => 'Til texnologiyalari', 'name_en' => 'NLP'],
         ];
 
