@@ -17,14 +17,14 @@ class AboutsTableSeeder extends Seeder
             'title_en' => 'About Us',
 
             'content_uz' => '
-                <p>Ilmiy tadqiqot yo‘nalishlari: Sun’iy intellekt, robototexnika, tasvirlar va signallarni raqamli ishlov berish, mashinaviy o‘qitish.</p>
+                <p>Ilmiy tadqiqot yönalişlari: Sun’iy intellekt, robototexnika, tasvirlar va signallarni raqamli işlov beriş, maşinaviy öqitiş.</p>
 
                 <p>Laboratoriyaning asosiy vazifalari:</p>
                 <ul>
-                    <li>Sensor qurilmalari orqali ma’lumotlarni to‘plash va mashinaviy o‘qitish asosida havo va suvning ifloslanish darajalari hamda suyuqliklar tarkibini aniqlash uchun sun’iy intellektga asoslangan model va algoritmlar ishlab chiqish.</li>
-                    <li>Tibbiy tasvirlar va signallarni raqamli ishlov berish asosida tibbiy tashxislash uchun sun’iy intellektga asoslangan model va algoritmlar ishlab chiqish.</li>
-                    <li>Iqtisodiy ko‘rsatkichli ma’lumotlarni intellektual qayta ishlash orqali iqtisodiyotning barqarorligini tahlil qilish uchun AI modellar va algoritmlar ishlab chiqish.</li>
-                    <li>Robot qurilmalarini yaratish va boshqarish; robotlar uchun tabiiy til modellarini ishlab chiqish orqali xizmat ko‘rsatish sifatini oshirish usullarini ishlab chiqish.</li>
+                    <li>Sensor qurilmalari orqali ma’lumotlarni töplaş va maşinaviy öqitiş asosida havo va suvning ifloslaniş darajalari hamda suyuqliklar tarkibini aniqlaş uçun sun’iy intellektga asoslangan model va algoritmlar işlab çiqiş.</li>
+                    <li>Tibbiy tasvirlar va signallarni raqamli işlov beriş asosida tibbiy taşxislaş uçun sun’iy intellektga asoslangan model va algoritmlar işlab çiqiş.</li>
+                    <li>Iqtisodiy körsatkiçli ma’lumotlarni intellektual qayta işlaş orqali iqtisodiyotning barqarorligini tahlil qiliş uçun AI modellar va algoritmlar işlab çiqiş.</li>
+                    <li>Robot qurilmalarini yaratiş va boşqariş; robotlar uçun tabiiy til modellarini işlab çiqiş orqali xizmat körsatiş sifatini oşiriş usullarini işlab çiqiş.</li>
                 </ul>
             ',
 

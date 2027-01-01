@@ -113,7 +113,7 @@
                         <h3 class="text-xl font-semibold mb-2" data-key-uz="Loyihalar topilmadi"
                             data-key-en="No projects found">
                         </h3>
-                        <p data-key-uz="Iltimos, keyinroq tekshirib ko‘ring." data-key-en="Please check back later."></p>
+                        <p data-key-uz="Iltimos, keyinroq tekşirib köring." data-key-en="Please check back later."></p>
                     </div>
                 @endif
             </div>

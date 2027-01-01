@@ -16,7 +16,7 @@
                 </h1>
                 <!-- <p class="text-xl max-w-3xl mx-auto opacity-95 leading-relaxed"
                     data-key-en="Meet our team of dedicated researchers and AI experts"
-                    data-key-uz="Bizning sadoqatli tadqiqotchilar va AI mutaxassislarimiz bilan tanishing">
+                    data-key-uz="Bizning sadoqatli tadqiqotçilar va AI mutaxassislarimiz bilan tanişing">
                     Meet our team of dedicated researchers and AI experts
                 </p> -->
             </div>
@@ -151,11 +151,11 @@
                                     d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-semibold mb-3" data-key-uz="A'zolar hali yo'q"
+                        <h3 class="text-2xl font-semibold mb-3" data-key-uz="A'zolar hali yöq"
                             data-key-en="No members available yet">
                             No members available yet
                         </h3>
-                        <p class="text-gray-600 max-w-md mx-auto" data-key-uz="Iltimos, keyinroq tekshiring."
+                        <p class="text-gray-600 max-w-md mx-auto" data-key-uz="Iltimos, keyinroq tekşiring."
                             data-key-en="Please check back later for new members.">
                             Please check back later for new members.
                         </p>

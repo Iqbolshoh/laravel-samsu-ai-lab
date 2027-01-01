@@ -110,9 +110,9 @@
                     @endif
                 @else
                     <div class="text-center py-20 text-secondary-500">
-                        <h3 class="text-xl font-semibold mb-2" data-key-uz="Yangiliklar hali yo‘q"
+                        <h3 class="text-xl font-semibold mb-2" data-key-uz="Yangiliklar hali yöq"
                             data-key-en="No news available yet">No news available yet</h3>
-                        <p data-key-uz="Yangiliklarni keyinroq tekshiring."
+                        <p data-key-uz="Yangiliklarni keyinroq tekşiring."
                             data-key-en="Please check back later for new updates.">Please check back later for new updates.</p>
                     </div>
                 @endif

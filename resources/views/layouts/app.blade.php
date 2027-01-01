@@ -113,14 +113,14 @@
                     <!-- LANGUAGE SELECT (Desktop) -->
                     <div class="relative ml-4">
                         <button id="langBtn" class="flex items-center gap-1 font-medium text-secondary-800 hover:text-primary-600 transition">
-                            <span id="currentLang">O'zbek</span>
+                            <span id="currentLang">Özbek</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
 
                         <div id="langMenu" class="hidden absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded-md shadow-lg overflow-hidden">
-                            <button data-lang="uz" class="w-full text-left px-4 py-2 hover:bg-gray-100">O'zbek</button>
+                            <button data-lang="uz" class="w-full text-left px-4 py-2 hover:bg-gray-100">Özbek</button>
                             <button data-lang="en" class="w-full text-left px-4 py-2 hover:bg-gray-100">English</button>
                         </div>
                     </div>
@@ -172,7 +172,7 @@
                     <div class="flex gap-2">
                         <button data-lang="uz"
                             class="mobile-lang-btn flex-1 px-3 py-2 rounded-md border border-secondary-300 text-sm font-medium hover:bg-primary-600 hover:text-white transition">
-                            O'zbek
+                            Özbek
                         </button>
 
                         <button data-lang="en"

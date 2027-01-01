@@ -10,9 +10,9 @@ class ContactsSeeder extends Seeder
     public function run(): void
     {
         Contact::create([
-            'title_uz' => 'Bog‘lanish',
+            'title_uz' => 'Boğlaniş',
             'title_en' => 'Contact',
-            'address_uz' => 'Samarqand Davlat Universiteti, Universitet Bulvari 15, Samarqand, O‘zbekiston',
+            'address_uz' => 'Samarqand Davlat Universiteti, Universitet Bulvari 15, Samarqand, Özbekiston',
             'address_en' => 'Samarkand State University, University Boulevard 15, Samarkand, Uzbekistan',
             'email_1' => 'ai.lab@samdu.uz',
             'email_2' => 'research@samdu.uz',

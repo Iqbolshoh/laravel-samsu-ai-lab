@@ -11,27 +11,27 @@ class ActivitySeeder extends Seeder
     {
         $activities = [
             [
-                'title_uz' => "Ilg'or tadqiqot",
+                'title_uz' => "Ilğor tadqiqot",
                 'title_en' => "Advanced Research",
-                'description_uz' => "Mashinali o'rganish, chuqur o'rganish va neyron tarmoqlarida zamonaviy sun'iy intellekt tadqiqotlari.",
+                'description_uz' => "Maşinali örganiş, çuqur örganiş va neyron tarmoqlarida zamonaviy sun'iy intellekt tadqiqotlari.",
                 'description_en' => "Modern AI research in machine learning, deep learning, and neural networks.",
             ],
             [
                 'title_uz' => "Innovatsiya markazi",
                 'title_en' => "Innovation Center",
-                'description_uz' => "Sun'iy intellekt texnologiyalari orqali real muammolarga innovatsion yechimlar yaratish.",
+                'description_uz' => "Sun'iy intellekt texnologiyalari orqali real muammolarga innovatsion yeçimlar yaratiş.",
                 'description_en' => "Creating innovative solutions to real-world problems through AI technologies.",
             ],
             [
                 'title_uz' => "Hamkorlik",
                 'title_en' => "Collaboration",
-                'description_uz' => "Dunyo bo'ylab sanoat liderlari va akademik muassasalar bilan hamkorlik qilish.",
+                'description_uz' => "Dunyo böylab sanoat liderlari va akademik muassasalar bilan hamkorlik qiliş.",
                 'description_en' => "Collaborating with industry leaders and academic institutions worldwide.",
             ],
             [
-                'title_uz' => "Kelajak o'sishi",
+                'title_uz' => "Kelajak ösişi",
                 'title_en' => "Future Growth",
-                'description_uz' => "Sun'iy intellekt tadqiqotchilari va mutaxassislarining keyingi avlodini tayyorlash.",
+                'description_uz' => "Sun'iy intellekt tadqiqotçilari va mutaxassislarining keyingi avlodini tayyorlaş.",
                 'description_en' => "Preparing the next generation of AI researchers and experts.",
             ],
         ];
