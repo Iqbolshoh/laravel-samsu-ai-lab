@@ -30,8 +30,8 @@
         <!-- Button -->
         <a href="{{ url('/') }}"
             class="px-6 py-3 bg-primary-500 text-white font-semibold rounded-lg hover:bg-primary-600 transition-colors"
-            data-key-uz="Bosh sahifaga qaytish" data-key-en="Go Back Home">
-            Bosh sahifaga qaytish
+            data-key-uz="Boş sahifaga qaytiş" data-key-en="Go Back Home">
+            Boş sahifaga qaytiş
         </a>
     </div>
 

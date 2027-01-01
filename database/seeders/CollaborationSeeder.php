@@ -16,7 +16,7 @@ class CollaborationSeeder extends Seeder
                 'image' => 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d',
             ],
             [
-                'title_uz' => 'Startaplar uchun hamkorlik',
+                'title_uz' => 'Startaplar uçun hamkorlik',
                 'title_en' => 'Partnership for startups',
                 'image' => 'https://images.unsplash.com/photo-1556761175-4b46a572b786',
             ],

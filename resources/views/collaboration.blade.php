@@ -60,7 +60,7 @@
                                         </h3>
                                         <span
                                             class="inline-flex px-3 py-1 text-sm font-semibold rounded-full bg-primary-100 text-primary-700">
-                                            <span data-key-en="Collaboration Partner" data-key-uz="Hamkor tashkilot">
+                                            <span data-key-en="Collaboration Partner" data-key-uz="Hamkor taşkilot">
                                                 Collaboration partner
                                             </span>
                                         </span>
