@@ -59,9 +59,9 @@ Visitors browse the lab's banner slider, areas of activity, news and announcemen
 |---|---|
 | ![Collaboration page](./screenshots/collaboration.webp) | ![Success modal](./screenshots/collaboration-form-success.webp) |
 
-| 404 page |
-|---|
-| ![Not found page](./screenshots/not-found.webp) |
+| Form validation errors | 404 page |
+|---|---|
+| ![Collaboration form errors](./screenshots/collaboration-form-error.webp) | ![Not found page](./screenshots/not-found.webp) |
 
 ### 🛠️ Admin panel (Filament)
 
@@ -139,7 +139,15 @@ Open http://127.0.0.1:8000 for the website.
 
 ### 🔐 Admin panel
 
-Create your own admin account and sign in at http://127.0.0.1:8000/admin:
+`php artisan migrate --seed` creates the first admin from these `.env` values (set them before seeding):
+
+```dotenv
+ADMIN_NAME="Admin"
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=
+```
+
+If `ADMIN_PASSWORD` is empty, the seeder generates a random password and prints it once in the console. Sign in at http://127.0.0.1:8000/admin. You can add more admins with:
 
 ```bash
 php artisan make:filament-user

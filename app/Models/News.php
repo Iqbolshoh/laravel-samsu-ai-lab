@@ -13,13 +13,13 @@ class News extends Model
     protected $table = 'news';
 
     protected $fillable = [
+        'type',
         'title_uz',
         'title_en',
         'content_uz',
         'content_en',
         'image',
         'video',
-        'url',
     ];
 
     protected static function booted()

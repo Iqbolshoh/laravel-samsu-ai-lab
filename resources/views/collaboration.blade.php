@@ -45,7 +45,7 @@
                                     @else
                                         <div
                                             class="w-32 h-32 rounded-full bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white">
-                                            <span class="text-3xl font-bold">{{ substr($collaboration->title_en, 0, 1) }}</span>
+                                            <span class="text-3xl font-bold">{{ mb_substr($collaboration->title_en, 0, 1) }}</span>
                                         </div>
                                     @endif
                                 </div>
@@ -78,11 +78,17 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-2 gap-12">
                     <!-- Left Column: Contact Form -->
-                    <div>
+                    <div class="min-w-0">
                         <div class="text-left mb-10">
                             <h2 class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent mb-6"
-                                data-key-en="{{ $contact->title_en }}" data-key-uz="{{ $contact->title_uz }}"></h2>
+                                data-key-en="{{ $contact?->title_en ?? 'Contact' }}" data-key-uz="{{ $contact?->title_uz ?? 'Boğlaniş' }}"></h2>
                             <p class="text-xl text-secondary-600" data-key="collaboration.form.subtitle"></p>
+                        </div>
+
+                        <div id="formErrors" class="hidden mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                            role="alert" aria-live="polite">
+                            <p class="font-semibold mb-1" data-key="collaboration.form.errorTitle"></p>
+                            <ul class="list-disc pl-5 space-y-1"></ul>
                         </div>
 
                         <form id="collaborationForm" class="space-y-6">
@@ -112,7 +118,7 @@
                             <div>
                                 <label for="organization" class="block text-sm font-medium text-secondary-700 mb-2"
                                     data-key="collaboration.form.fields.organization"></label>
-                                <input type="text" id="organization" name="organization" required
+                                <input type="text" id="organization" name="organization"
                                     class="w-full px-4 py-3 rounded-xl border border-secondary-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-all duration-200 outline-none">
                             </div>
 
@@ -147,7 +153,7 @@
                     </div>
 
                     <!-- Right Column: Contact Info & Map -->
-                    <div>
+                    <div class="min-w-0">
                         @if($contact)
                             <!-- Contact Info Card -->
                             <div class="mb-8">
@@ -243,7 +249,7 @@
 
                             <!-- Google Map -->
                             <div class="bg-white rounded-2xl overflow-hidden border border-secondary-200 shadow-lg">
-                                <div class="relative w-full h-[400px]">
+                                <div class="relative w-full h-[400px] [&_iframe]:w-full [&_iframe]:h-full">
                                     {!! $contact->map_iframe !!}
                                     <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 px-4 py-1.5 rounded-lg shadow text-sm text-gray-700 font-medium"
                                         data-key-en="Campus Location" data-key-uz="Bino manzili">
@@ -288,11 +294,27 @@
                     e.preventDefault();
 
                     const formData = new FormData(form);
+                    const errorBox = document.getElementById('formErrors');
+                    const errorList = errorBox.querySelector('ul');
+                    const t = (key, fallback) => (typeof getTranslation === 'function'
+                        && getTranslation(typeof currentLang !== 'undefined' ? currentLang : 'en', key)) || fallback;
+
+                    const showErrors = (messages) => {
+                        errorList.replaceChildren(...messages.map((message) => {
+                            const li = document.createElement('li');
+                            li.textContent = message;
+                            return li;
+                        }));
+                        errorBox.classList.remove('hidden');
+                        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    };
+
+                    errorBox.classList.add('hidden');
 
                     // Show loading state
                     const submitBtn = form.querySelector('button[type="submit"]');
                     const originalText = submitBtn.innerHTML;
-                    submitBtn.innerHTML = `<span data-key="collaboration.form.sending"></span>`;
+                    submitBtn.textContent = t('collaboration.form.sending', 'Sending...');
                     submitBtn.disabled = true;
 
                     try {
@@ -305,18 +327,20 @@
                             body: formData
                         });
 
-                        const data = await response.json();
+                        const data = await response.json().catch(() => ({}));
 
                         if (response.ok) {
                             // Show success modal
                             successModal.classList.remove('hidden');
                             form.reset();
+                        } else if (data.errors) {
+                            showErrors(Object.values(data.errors).flat());
                         } else {
-                            alert(data.message || 'An error occurred. Please try again.');
+                            showErrors([data.message || t('collaboration.form.networkError', 'An error occurred. Please try again.')]);
                         }
                     } catch (error) {
                         console.error('Error:', error);
-                        alert('Network error. Please check your connection and try again.');
+                        showErrors([t('collaboration.form.networkError', 'Network error. Check your connection and try again.')]);
                     } finally {
                         // Reset button state
                         submitBtn.innerHTML = originalText;

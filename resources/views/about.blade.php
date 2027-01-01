@@ -23,6 +23,7 @@
                 class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(34,197,94,0.05),transparent_50%),radial-gradient(circle_at_70%_80%,rgba(34,197,94,0.03),transparent_50%)]">
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                @if ($about)
                 <div class="max-w-4xl mx-auto">
                     <h2 class="text-center text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent mb-8"
                         data-key-en="{{ $about->title_en }}" data-key-uz="{{ $about->title_uz }}">
@@ -35,6 +36,7 @@
                         {!! $about->content_en !!}
                     </div>
                 </div>
+                @endif
             </div>
         </section>
 
