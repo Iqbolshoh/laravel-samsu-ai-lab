@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'AI Laboratory | Projects')
+@section('title', 'SamSU AI Lab | Projects')
 
 @section('content')
     <div class="min-h-screen pt-20 bg-gradient-to-b from-primary-50 to-white">
