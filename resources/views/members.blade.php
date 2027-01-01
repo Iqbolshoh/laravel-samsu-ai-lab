@@ -75,7 +75,7 @@
                                 <!-- Member Info -->
                                 <!-- Member Info -->
                                 <div class="p-6 relative">
-                                    <!-- Role Badge - Standart yashil rang -->
+                                    <!-- Role Badge - default green style -->
                                     <div class="absolute -top-3 left-6">
                                         <span
                                             class="text-xs font-semibold px-3 py-1 rounded-full bg-primary-100 text-primary-700 border border-primary-200 shadow-sm">
