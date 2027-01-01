@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'AI Laboratory | Home')
+@section('title', 'SamSU AI Lab | Home')
 
 @section('content')
 
