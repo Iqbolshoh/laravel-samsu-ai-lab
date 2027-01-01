@@ -303,6 +303,8 @@ const translations = {
                 },
                 send: 'Xabarni yuboriş',
                 sending: 'Yuborilmoqda...',
+                errorTitle: 'Iltimos, quyidagi xatolarni tuzating:',
+                networkError: 'Tarmoq xatosi. Internetni tekşirib, qayta urinib köring.',
                 successTitle: 'Xabar yuborildi!',
                 successMessage: 'Qiziqiş bildirganingiz uçun rahmat. Tez orada siz bilan boğlanamiz.',
                 ok: 'OK',
@@ -622,6 +624,8 @@ const translations = {
                 },
                 send: 'Send Message',
                 sending: 'Sending...',
+                errorTitle: 'Please fix the following errors:',
+                networkError: 'Network error. Check your connection and try again.',
                 successTitle: 'Message Sent!',
                 successMessage: 'Thank you for your interest. We’ll get back to you soon.',
                 ok: 'OK',
@@ -696,11 +700,20 @@ function getTranslation(lang, keyPath) {
 // === Apply translation ===
 function applyLang(lang) {
     langElements.forEach(item => {
+        let text;
         if (item[lang]) {
-            item.el.innerHTML = item[lang];
+            text = item[lang];
         } else if (item.keyPath) {
-            const text = getTranslation(lang, item.keyPath);
-            if (text !== undefined) item.el.textContent = text;
+            text = getTranslation(lang, item.keyPath);
+        }
+        if (typeof text !== "string") return;
+
+        // Attribute values come from the database, so they are set as plain
+        // text (never as HTML). Form fields get the text as a placeholder.
+        if (item.el.matches("input, textarea")) {
+            item.el.placeholder = text;
+        } else if (item.el.tagName !== "IMG") {
+            item.el.textContent = text;
         }
     });
 }

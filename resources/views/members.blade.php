@@ -11,7 +11,7 @@
                 class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%),radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.05),transparent_50%)]">
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                <h1 class="text-5xl md:text-6xl font-bold mb-6" data-key-en="Research team" data-key-uz="Tadqiqot jamoa">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6" data-key-en="Research team" data-key-uz="Tadqiqot jamoasi">
                     Research team
                 </h1>
                 <!-- <p class="text-xl max-w-3xl mx-auto opacity-95 leading-relaxed"
@@ -40,7 +40,7 @@
                                         <div
                                             class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-500 to-primary-700">
                                             <span class="text-white text-5xl font-bold">
-                                                {{ substr($member->name_en, 0, 1) }}
+                                                {{ mb_substr($member->name_en, 0, 1) }}
                                             </span>
                                         </div>
                                     @endif
@@ -78,7 +78,8 @@
                                     <!-- Role Badge - default green style -->
                                     <div class="absolute -top-3 left-6">
                                         <span
-                                            class="text-xs font-semibold px-3 py-1 rounded-full bg-primary-100 text-primary-700 border border-primary-200 shadow-sm">
+                                            class="text-xs font-semibold px-3 py-1 rounded-full bg-primary-100 text-primary-700 border border-primary-200 shadow-sm"
+                                            data-key-en="{{ $member->role_en }}" data-key-uz="{{ $member->role_uz }}">
                                             {{ $member->role_en }}
                                         </span>
                                     </div>
@@ -90,8 +91,8 @@
                                     </h3>
 
                                     <!-- Bio -->
-                                    <p class="text-gray-600 text-sm leading-relaxed mb-4" data-key-en="{{ $member->bio_en }}"
-                                        data-key-uz="{{ $member->bio_uz }}">
+                                    <p class="text-gray-600 text-sm leading-relaxed mb-4" data-key-en="{{ Str::limit($member->bio_en, 120) }}"
+                                        data-key-uz="{{ Str::limit($member->bio_uz, 120) }}">
                                         {{ Str::limit($member->bio_en, 120) }}
                                     </p>
 
@@ -218,22 +219,4 @@
         </section>
     </div>
 
-    <style>
-        /* Custom styles for better hover effects */
-        .group:hover .group-hover\:block {
-            display: block !important;
-        }
-
-        /* Tooltip arrow */
-        .relative .absolute:before {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 6px 6px 0 6px;
-            border-style: solid;
-            border-color: #1f2937 transparent transparent transparent;
-        }
-    </style>
 @endsection

@@ -2,25 +2,30 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Carbon\Carbon;
+use Illuminate\Support\Str;
 
 class UserSeeder extends Seeder
 {
+    /**
+     * Create the first admin from the ADMIN_* variables in .env.
+     * Without ADMIN_PASSWORD a random password is generated and printed once.
+     */
     public function run(): void
     {
-        DB::table('users')->insert([
+        $password = env('ADMIN_PASSWORD') ?: Str::password(16, symbols: false);
+
+        User::updateOrCreate(
+            ['email' => env('ADMIN_EMAIL', 'admin@example.com')],
             [
-                'name' => 'Admin User',
-                // 'email' => 'ai.lab@samdu.uz',
-                // 'password' => Hash::make('12345678'),
-                'email' => 'iqbolshoh@templates.uz',
-                'password' => Hash::make('$qb01S7#o&05'),
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now(),
+                'name' => env('ADMIN_NAME', 'Admin'),
+                'password' => $password,
             ],
-        ]);
+        );
+
+        if (! env('ADMIN_PASSWORD')) {
+            $this->command?->warn('Admin password (save it now): ' . $password);
+        }
     }
 }

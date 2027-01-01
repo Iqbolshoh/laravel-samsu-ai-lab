@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Models\Contact;
 use Illuminate\Support\ServiceProvider;
-use View;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,8 +21,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('*', function ($view) {
-            $view->with('contact', Contact::first());
+        // Only the public layout and the contact page need the contact record;
+        // a '*' composer ran this query for every Blade view, Filament's included.
+        View::composer(['layouts.app', 'collaboration'], function ($view) {
+            static $contact = false;
+
+            if ($contact === false) {
+                $contact = Contact::first();
+            }
+
+            $view->with('contact', $contact);
         });
     }
 }

@@ -112,66 +112,34 @@
                         data-key="home.whatWeDo.title"></h2>
                 </div>
 
+                @php
+                    $activityIcons = [
+                        ['bg' => 'bg-primary-600', 'path' => 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'],
+                        ['bg' => 'bg-primary-700', 'path' => 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z'],
+                        ['bg' => 'bg-primary-500', 'path' => 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'],
+                        ['bg' => 'bg-primary-600', 'path' => 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'],
+                    ];
+                @endphp
+
                 <div class="grid md:grid-cols-2 gap-8">
-                    <div
-                        class="bg-white rounded-xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-secondary-200">
-                        <div class="bg-primary-600 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
-                            <svg class="text-white w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                            </svg>
+                    @foreach ($activities as $activity)
+                        @php($icon = $activityIcons[$loop->index % count($activityIcons)])
+                        <div
+                            class="bg-white rounded-xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-secondary-200">
+                            <div class="{{ $icon['bg'] }} w-14 h-14 rounded-lg flex items-center justify-center mb-6">
+                                <svg class="text-white w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="{{ $icon['path'] }}" />
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-secondary-900 mb-3" data-key-uz="{{ $activity->title_uz }}"
+                                data-key-en="{{ $activity->title_en }}">
+                                {{ $activity->title_en }}
+                            </h3>
+                            <p class="text-secondary-600 leading-relaxed" data-key-uz="{{ $activity->description_uz }}"
+                                data-key-en="{{ $activity->description_en }}">{{ $activity->description_en }}</p>
                         </div>
-                        <h3 class="text-2xl font-bold text-secondary-900 mb-3" data-key-uz="{{ $activities[0]->title_uz }}"
-                            data-key-en="{{ $activities[0]->title_en }}">
-                        </h3>
-                        <p class="text-secondary-600 leading-relaxed" data-key-uz="{{ $activities[0]->description_uz }}"
-                            data-key-en="{{ $activities[0]->description_en}}"></p>
-                    </div>
-
-                    <div
-                        class="bg-white rounded-xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-secondary-200">
-                        <div class="bg-primary-700 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
-                            <svg class="text-white w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-secondary-900 mb-3" data-key-uz="{{ $activities[1]->title_uz }}"
-                            data-key-en="{{ $activities[1]->title_en }}">
-                        </h3>
-                        <p class="text-secondary-600 leading-relaxed" data-key-uz="{{ $activities[1]->description_uz }}"
-                            data-key-en="{{ $activities[1]->description_en}}"></p>
-                    </div>
-
-                    <div
-                        class="bg-white rounded-xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-secondary-200">
-                        <div class="bg-primary-500 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
-                            <svg class="text-white w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-secondary-900 mb-3" data-key-uz="{{ $activities[2]->title_uz }}"
-                            data-key-en="{{ $activities[2]->title_en }}">
-                        </h3>
-                        <p class="text-secondary-600 leading-relaxed" data-key-uz="{{ $activities[2]->description_uz }}"
-                            data-key-en="{{ $activities[2]->description_en}}"></p>
-                    </div>
-
-                    <div
-                        class="bg-white rounded-xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-secondary-200">
-                        <div class="bg-primary-600 w-14 h-14 rounded-lg flex items-center justify-center mb-6">
-                            <svg class="text-white w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-secondary-900 mb-3" data-key-uz="{{ $activities[3]->title_uz }}"
-                            data-key-en="{{ $activities[3]->title_en }}">
-                        </h3>
-                        <p class="text-secondary-600 leading-relaxed" data-key-uz="{{ $activities[3]->description_uz }}"
-                            data-key-en="{{ $activities[3]->description_en}}"></p>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </section>

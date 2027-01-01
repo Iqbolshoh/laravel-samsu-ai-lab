@@ -210,7 +210,7 @@
 
                     <div class="flex gap-3 mt-6">
                         @if($contact && $contact->facebook)
-                        <a href="{{ $contact->facebook }}" target="_blank"
+                        <a href="{{ $contact->facebook }}" target="_blank" rel="noopener noreferrer"
                             class="p-2 bg-primary-900/50 rounded-lg hover:bg-primary-700 transition-colors group">
                             <svg class="w-4 h-4 text-secondary-300 group-hover:text-white" fill="currentColor"
                                 viewBox="0 0 24 24">
@@ -221,7 +221,7 @@
                         @endif
 
                         @if($contact && $contact->telegram)
-                        <a href="{{ $contact->telegram }}" target="_blank"
+                        <a href="{{ $contact->telegram }}" target="_blank" rel="noopener noreferrer"
                             class="p-2 bg-primary-900/50 rounded-lg hover:bg-primary-700 transition-colors group">
                             <svg class="w-4 h-4 text-secondary-300 group-hover:text-white" fill="currentColor"
                                 viewBox="0 0 24 24">
@@ -232,7 +232,7 @@
                         @endif
 
                         @if($contact && $contact->instagram)
-                        <a href="{{ $contact->instagram }}" target="_blank"
+                        <a href="{{ $contact->instagram }}" target="_blank" rel="noopener noreferrer"
                             class="p-2 bg-primary-900/50 rounded-lg hover:bg-primary-700 transition-colors group">
                             <svg class="w-4 h-4 text-secondary-300 group-hover:text-white" fill="currentColor"
                                 viewBox="0 0 24 24">
@@ -243,7 +243,7 @@
                         @endif
 
                         @if($contact && $contact->youtube)
-                        <a href="{{ $contact->youtube }}" target="_blank"
+                        <a href="{{ $contact->youtube }}" target="_blank" rel="noopener noreferrer"
                             class="p-2 bg-primary-900/50 rounded-lg hover:bg-primary-700 transition-colors group">
                             <svg class="w-4 h-4 text-secondary-300 group-hover:text-white" fill="currentColor"
                                 viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -258,6 +258,7 @@
                 <div>
                     <h4 class="text-white font-semibold mb-4 text-lg" data-key="footer.contact">Contact</h4>
                     <div class="space-y-4">
+                        @if ($contact)
                         <div class="flex items-start gap-3 group">
                             <svg class="w-4 h-4 mt-1 text-primary-400 flex-shrink-0" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
@@ -285,6 +286,7 @@
                             <a href="mailto:{{ str_replace(' ', '', $contact->email_1) }}"
                                 class="text-sm hover:text-white transition-colors">{{ $contact->email_1 }}</a>
                         </div>
+                        @endif
                     </div>
                 </div>
 

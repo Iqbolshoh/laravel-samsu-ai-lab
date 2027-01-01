@@ -19,7 +19,7 @@ class MemberSeeder extends Seeder
                 'bio_en' => 'Developer working with AI and web technologies.',
                 'email' => 'iqbolshoh@company.uz',
                 'phone' => '+998901234567',
-                'image' => 'https://iqbolshoh.uz/images/logos/iqbolshoh.jpg',
+                'image' => null,
             ],
             [
                 'name_uz' => 'Dilshod Rasulov',
