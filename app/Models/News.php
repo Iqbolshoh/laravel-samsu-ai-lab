@@ -41,7 +41,7 @@ class News extends Model
 
         /*
         |--------------------------------------------------------------------------
-        | UPDATE → eski image/video ni avtomatik o‘chirish
+        | UPDATE → automatically delete the replaced image/video
         |--------------------------------------------------------------------------
         */
         static::saving(function ($news) {
@@ -63,7 +63,7 @@ class News extends Model
                 self::deleteFile($old->video);
             }
 
-            // editor ichidan o‘chirilgan fayllarni tozalash
+            // remove files that were deleted from the rich editor content
             self::deleteRemovedFiles($old->content_uz, $news->content_uz);
             self::deleteRemovedFiles($old->content_en, $news->content_en);
         });

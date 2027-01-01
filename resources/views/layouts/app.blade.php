@@ -68,11 +68,11 @@
 
                 <!-- LOGO -->
                 <a href="/" class="flex items-center gap-3">
-                    <!-- Logo'ga border va shadow qo'shildi -->
+                    <!-- Logo with a border and shadow -->
                     <img src="/logo.jpg" alt="SAMDU AI Lab"
                         class="h-14 w-14 rounded-lg shadow-md object-cover border-2 border-primary-500 p-0.5">
 
-                    <!-- Text container'ga border va padding qo'shildi -->
+                    <!-- Text block with a left border and padding -->
                     <div class="hidden md:block border-l-2 border-primary-500 pl-3 py-1">
                         <h1 class="text-lg font-bold text-secondary-900 tracking-tight leading-tight" data-key="nav.ai_lab">
                             Artificial Intelligence Laboratory
